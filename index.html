@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELVO - Wear Your Vision | Premium Gen-Z Fashion</title>
+    <meta name="description" content="VELVO - Premium hoodies, oversized t-shirts, and Gen-Z jeans. Wear Your Vision.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 5%;
+            border-bottom: 1px solid #333;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo img {
+            width: 50px;
+            height: 50px;
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #e74c3c;
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(231, 76, 60, 0.1) 0%, transparent 70%);
+            top: -250px;
+            right: -250px;
+        }
+        
+        .hero-content {
+            z-index: 1;
+            padding: 20px;
+        }
+        
+        .hero h2 {
+            font-size: 72px;
+            font-weight: 900;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero p {
+            font-size: 24px;
+            letter-spacing: 4px;
+            color: #e74c3c;
+            margin-bottom: 40px;
+            animation: fadeInUp 1.2s ease;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: #e74c3c;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            animation: fadeInUp 1.4s ease;
+            border: 2px solid #e74c3c;
+        }
+        
+        .cta-button:hover {
+            background: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.3);
+        }
+        
+        .products {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin-bottom: 60px;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .product-card {
+            background: #1a1a1a;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #333;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(231, 76, 60, 0.2);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .product-desc {
+            color: #aaa;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .product-price {
+            font-size: 28px;
+            font-weight: 900;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+        
+        .buy-button {
+            width: 100%;
+            padding: 15px;
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .buy-button:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+        
+        .about {
+            padding: 100px 5%;
+            background: #0a0a0a;
+            text-align: center;
+        }
+        
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .about p {
+            font-size: 20px;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+        
+        .contact {
+            padding: 100px 5%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .contact-form {
+            background: #1a1a1a;
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid #333;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #e74c3c;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-button {
+            width: 100%;
+            padding: 18px;
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .submit-button:hover {
+            background: #c0392b;
+            transform: scale(1.02);
+        }
+        
+        footer {
+            background: #0a0a0a;
+            padding: 50px 5%;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+        
+        footer p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        
+        .mobile-menu span {
+            width: 30px;
+            height: 3px;
+            background: #fff;
+            transition: 0.3s;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: flex;
+            }
+            
+            .hero h2 {
+                font-size: 42px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-form {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/9ae33c23-6387-4f04-8593-accc07345d02/2025-12-01T16-03-47-303Z-cdecac9b-chat-image-1764605027283-3.jpg" alt="VELVO Logo">
+                <h1>VELVO</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Order Now</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>VELVO</h2>
+            <p>WEAR YOUR VISION</p>
+            <a href="#products" class="cta-button">SHOP NOW</a>
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <h2 class="section-title">OUR COLLECTION</h2>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/9ae33c23-6387-4f04-8593-accc07345d02/2025-12-01T16-03-46-795Z-1c1e32fb-chat-image-1764605026777-0.jpg" alt="VELVO Red Hoodie" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">VELVO Classic Red Hoodie</h3>
+                    <p class="product-desc">Premium quality hoodie with bold VELVO branding. Perfect for making a statement.</p>
+                    <p class="product-price">₹1,499</p>
+                    <button class="buy-button" onclick="orderProduct('VELVO Classic Red Hoodie')">ORDER NOW</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/9ae33c23-6387-4f04-8593-accc07345d02/2025-12-01T16-03-46-973Z-7b4c1949-chat-image-1764605026955-1.jpg" alt="VELVO Black Hoodie" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">VELVO Vision Black Hoodie</h3>
+                    <p class="product-desc">Sleek black hoodie with "WEAR YOUR VISION" tagline. Ultimate Gen-Z style.</p>
+                    <p class="product-price">₹1,499</p>
+                    <button class="buy-button" onclick="orderProduct('VELVO Vision Black Hoodie')">ORDER NOW</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/9ae33c23-6387-4f04-8593-accc07345d02/2025-12-01T16-03-47-126Z-2566ff64-chat-image-1764605027109-2.jpg" alt="VELVO Red Hoodie Women" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">VELVO Red Hoodie - Unisex</h3>
+                    <p class="product-desc">Comfortable fit for everyone. Premium fabric with iconic VELVO design.</p>
+                    <p class="product-price">₹1,449</p>
+                    <button class="buy-button" onclick="orderProduct('VELVO Red Hoodie - Unisex')">ORDER NOW</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/9ae33c23-6387-4f04-8593-accc07345d02/2025-12-01T16-03-46-973Z-7b4c1949-chat-image-1764605026955-1.jpg" alt="VELVO Oversized T-Shirt" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">VELVO Oversized T-Shirt</h3>
+                    <p class="product-desc">Trendy oversized fit with premium cotton. Perfect for casual streetwear.</p>
+                    <p class="product-price">₹1,299</p>
+                    <button class="buy-button" onclick="orderProduct('VELVO Oversized T-Shirt')">ORDER NOW</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/9ae33c23-6387-4f04-8593-accc07345d02/2025-12-01T16-03-46-795Z-1c1e32fb-chat-image-1764605026777-0.jpg" alt="VELVO Long Sleeve" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">VELVO Long Sleeve Tee</h3>
+                    <p class="product-desc">Stylish long sleeve with VELVO branding. Versatile and comfortable.</p>
+                    <p class="product-price">₹1,349</p>
+                    <button class="buy-button" onclick="orderProduct('VELVO Long Sleeve Tee')">ORDER NOW</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/9ae33c23-6387-4f04-8593-accc07345d02/2025-12-01T16-03-47-126Z-2566ff64-chat-image-1764605027109-2.jpg" alt="VELVO Gen-Z Jeans" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">VELVO Gen-Z Jeans</h3>
+                    <p class="product-desc">Trendy fit jeans designed for the modern generation. Premium denim quality.</p>
+                    <p class="product-price">₹1,499</p>
+                    <button class="buy-button" onclick="orderProduct('VELVO Gen-Z Jeans')">ORDER NOW</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2 class="section-title">ABOUT VELVO</h2>
+        <div class="about-content">
+            <p>VELVO is more than just a clothing brand - it's a movement. We create premium streetwear that empowers Gen-Z to express their unique vision and style.</p>
+            <p>Our collection features carefully crafted hoodies, oversized tees, long sleeves, and jeans that blend comfort with cutting-edge fashion. Each piece is designed to make you stand out and feel confident.</p>
+            <p><strong>WEAR YOUR VISION. BE VELVO.</strong></p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="section-title">PLACE YOUR ORDER</h2>
+        <form class="contact-form" id="orderForm">
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="product">Select Product *</label>
+                <select id="product" name="product" required>
+                    <option value="">Choose a product...</option>
+                    <option value="VELVO Classic Red Hoodie - ₹1,499">VELVO Classic Red Hoodie - ₹1,499</option>
+                    <option value="VELVO Vision Black Hoodie - ₹1,499">VELVO Vision Black Hoodie - ₹1,499</option>
+                    <option value="VELVO Red Hoodie - Unisex - ₹1,449">VELVO Red Hoodie - Unisex - ₹1,449</option>
+                    <option value="VELVO Oversized T-Shirt - ₹1,299">VELVO Oversized T-Shirt - ₹1,299</option>
+                    <option value="VELVO Long Sleeve Tee - ₹1,349">VELVO Long Sleeve Tee - ₹1,349</option>
+                    <option value="VELVO Gen-Z Jeans - ₹1,499">VELVO Gen-Z Jeans - ₹1,499</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="size">Size *</label>
+                <select id="size" name="size" required>
+                    <option value="">Choose size...</option>
+                    <option value="S">Small (S)</option>
+                    <option value="M">Medium (M)</option>
+                    <option value="L">Large (L)</option>
+                    <option value="XL">Extra Large (XL)</option>
+                    <option value="XXL">XXL</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="address">Delivery Address *</label>
+                <textarea id="address" name="address" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Additional Notes (Optional)</label>
+                <textarea id="message" name="message"></textarea>
+            </div>
+            
+            <button type="submit" class="submit-button">CONFIRM ORDER</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 VELVO. All Rights Reserved.</p>
+        <p>Contact: rb4120204@gmail.com</p>
+        <p><strong>WEAR YOUR VISION</strong></p>
+    </footer>
+
+    <script>
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                product: document.getElementById('product').value,
+                size: document.getElementById('size').value,
+                address: document.getElementById('address').value,
+                message: document.getElementById('message').value
+            };
+            
+            const subject = encodeURIComponent('VELVO Order - ' + formData.product);
+            const body = encodeURIComponent(
+                `New Order Details:\n\n` +
+                `Name: ${formData.name}\n` +
+                `Email: ${formData.email}\n` +
+                `Phone: ${formData.phone}\n` +
+                `Product: ${formData.product}\n` +
+                `Size: ${formData.size}\n` +
+                `Address: ${formData.address}\n` +
+                `Additional Notes: ${formData.message}\n\n` +
+                `Please confirm this order.`
+            );
+            
+            window.location.href = `mailto:rb4120204@gmail.com?subject=${subject}&body=${body}`;
+            
+            alert('Thank you for your order! Your email client will open to send the order details.');
+        });
+        
+        function orderProduct(productName) {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            const productSelect = document.getElementById('product');
+            for (let i = 0; i < productSelect.options.length; i++) {
+                if (productSelect.options[i].text.includes(productName)) {
+                    productSelect.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
